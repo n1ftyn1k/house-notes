@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "house_notes"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

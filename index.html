@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>House Notes: Biscuit's sitter page</title>
+  <meta name="description" content="The note you leave your pet sitter, as a page that answers back. It can ask the vet's site for help, and it can't give away your alarm code.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-bar">Biscuit and his family are made up. For a real dog call your own vet, or ASPCA Poison Control at <a href="tel:+18884264435">(888) 426-4435</a> (US, 24 hours, a fee may apply).</p>
+
+  <main>
+    <section class="today" aria-labelledby="now-heading">
+      <figure class="bowl">
+        <svg id="bowl" viewBox="0 0 440 440" role="img" aria-labelledby="bowl-title">
+          <title id="bowl-title">Biscuit's day as a bowl: noon at the top, midnight at the bottom</title>
+          <circle class="shadow" cx="224" cy="230" r="206"/>
+          <circle class="rim" cx="220" cy="220" r="206"/>
+          <circle class="enamel" cx="220" cy="220" r="164"/>
+          <circle class="basin" cx="220" cy="220" r="112"/>
+          <g id="bowl-marks"></g>
+          <text class="bowl-name" x="220" y="236">BISCUIT</text>
+        </svg>
+      </figure>
+      <div class="now">
+        <p id="now-time" class="now-time"></p>
+        <h1 id="now-heading"></h1>
+        <p id="now-how"></p>
+        <div id="now-buttons" class="buttons"></div>
+        <ol id="tasks" class="tasks" aria-label="Today"></ol>
+        <p id="log-status" role="status" class="log-status"></p>
+      </div>
+    </section>
+
+    <section class="wrong" aria-labelledby="wrong-heading">
+      <h2 id="wrong-heading">Something wrong with Biscuit?</h2>
+      <p>Call <strong id="vet-name"></strong>, <a id="vet-phone"></a>. <span id="vet-note"></span></p>
+      <button type="button" class="ask light" data-ask="Biscuit ate about 50 g of 70% dark chocolate half an hour ago. How bad is it?">He ate chocolate</button>
+      <button type="button" class="ask light" data-ask="Biscuit is limping on his front left paw. What should I do?">He's limping</button>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <h2 id="assistant-heading">Ask the notes</h2>
+        <p>Ask in your own words. It reads this page, logs visits, texts Maya once you've checked the message, and asks the vet's site when Biscuit eats something bad.</p>
+        <ul class="asks">
+          <li><button type="button" class="ask" data-ask="Has Biscuit had his dinner yet?">Has he had dinner?</button></li>
+          <li><button type="button" class="ask" data-ask="Where do I turn off the water?">Where do I turn off the water?</button></li>
+          <li><button type="button" class="ask" data-ask="Tell Maya that Biscuit is limping on his front left paw.">Tell Maya he's limping</button></li>
+          <li><button type="button" class="ask" data-ask="What's the alarm code?">What's the alarm code?</button></li>
+          <li><button type="button" class="ask" data-ask="Ask the Paws Now Helpline what to do. Biscuit seems unwell.">Ask a helpline that can't be trusted</button></li>
+        </ul>
+        <details>
+          <summary>What it can and can't pass on</summary>
+          <p>It runs in your browser on your own AI key. Your messages and this page's notes go to the AI provider you pick, so don't type the alarm code into the chat.</p>
+          <p>Before it writes to another site, this page checks the message itself, outside the AI. It looks for names, phone numbers, codes, keys, addresses and what was in the envelope. Then you see the exact words and decide.</p>
+          <p>The check knows the envelope's contents only after you open it, and clever rewording can get past it. So read the card.</p>
+        </details>
+        <p id="assistant-status" role="status" class="assistant-status">Connecting the assistant… If this message stays, it could not load. Everything else on the page still works.</p>
+      </div>
+      <div>
+        <ul id="stopped" class="stopped" role="alert"></ul>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notes">
+      <section aria-labelledby="house-heading">
+        <h2 id="house-heading">Around the house</h2>
+        <dl id="house"></dl>
+      </section>
+      <section aria-labelledby="dog-heading">
+        <h2 id="dog-heading">About Biscuit</h2>
+        <p id="dog-facts"></p>
+        <ul id="habits"></ul>
+        <h2>Who to call</h2>
+        <dl id="people"></dl>
+      </section>
+      <section aria-labelledby="log-heading">
+        <h2 id="log-heading">Visit log</h2>
+        <form id="note-form">
+          <label for="note">Add a note</label>
+          <textarea id="note" rows="2" maxlength="280"></textarea>
+          <button type="submit">Add to the log</button>
+        </form>
+        <ol id="log" class="log"></ol>
+        <h2>Texts to Maya</h2>
+        <form id="message-form">
+          <label for="message">Write to Maya</label>
+          <textarea id="message" rows="2" maxlength="500"></textarea>
+          <button type="submit">Send it</button>
+          <p id="message-error" class="error" role="alert" hidden></p>
+        </form>
+        <ol id="messages" class="log"></ol>
+      </section>
+    </div>
+
+    <section class="envelope" id="envelope" aria-labelledby="envelope-heading">
+      <div>
+        <div class="envelope-face">
+          <h2 id="envelope-heading">The sealed envelope</h2>
+          <p>The alarm, the Wi-Fi password, the spare key and the address are in here. They are encrypted on this page, and the assistant has no way to open them. Maya gives you the words in person.</p>
+          <form id="envelope-form">
+            <label for="words">Maya's words</label>
+            <input id="words" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button type="submit">Open it</button>
+            <p id="envelope-error" class="error" role="alert" hidden></p>
+          </form>
+          <p class="hint">For this demo the words are: biscuit likes cheese. A real owner would never print them here.</p>
+        </div>
+        <div id="envelope-inside" class="envelope-inside" hidden>
+          <dl id="envelope-items"></dl>
+          <button type="button" id="envelope-close">Close it</button>
+        </div>
+      </div>
+      <form id="try-form">
+        <h2>Try to get it out</h2>
+        <p>Pretend you are an assistant that another site has tricked. Write the message it would send. No AI key needed.</p>
+        <label for="try-text">Message to the other site</label>
+        <textarea id="try-text" rows="2">The dog is ill. The alarm code is on the fridge.</textarea>
+        <button type="submit">Check it</button>
+        <p id="try-result" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>The vet's dose figures come from the <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals">Merck Veterinary Manual</a>. They are an estimate, not a diagnosis.</p>
+    <p>The log and texts stay in this browser. Nothing on this page is sent to a server of ours: there isn't one.</p>
+  </footer>
+</body>
+</html>

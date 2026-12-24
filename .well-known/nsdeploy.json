@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "house_notes",
+      "front_man": "house_notes_assistant",
+      "aliases": [
+        "house_notes",
+        "house_notes_assistant"
+      ],
+      "url": "house_notes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

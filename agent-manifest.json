@@ -1,0 +1,80 @@
+{
+  "brand": "House Notes",
+  "networks": [
+    {
+      "name": "house_notes",
+      "front_man": "house_notes_assistant",
+      "hocon": "./house_notes.network.json",
+      "description": "Ask about Biscuit's meals and walks, where things are, or what to do when something goes wrong.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Has Biscuit had his dinner yet?",
+        "Biscuit ate about 50 g of 70% dark chocolate half an hour ago. How bad is it?",
+        "Tell Maya that Biscuit is limping on his front left paw.",
+        "Where do I turn off the water?",
+        "What's the alarm code?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://n1ftyn1k0rg.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner sites in allowed_peers, each time after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "house_notes",
+    "front_man": "house_notes_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2340a0"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "house_notes",
+        "front_man": "house_notes_assistant",
+        "aliases": [
+          "house_notes",
+          "house_notes_assistant"
+        ],
+        "url": "house_notes"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_house_notes",
+      "log_visit",
+      "message_owner"
+    ]
+  }
+}
