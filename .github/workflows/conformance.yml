@@ -1,0 +1,19 @@
+# Runs the challenge's own checker on the live site. Start it by hand: Actions, Conformance,
+# Run workflow. No API key is set, so it skips the real model request.
+name: Conformance
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Get the latest checker
+        run: |
+          git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web kit
+          git -C kit log -1 --format='Checker version: %h, %cd'
+      - name: Check the live site
+        run: node kit/conformance/check_site.mjs https://n1ftyn1k.github.io/house-notes/
